@@ -31,12 +31,13 @@ PV ideas
 
 Something like:
 
+* `:Heartbeat` - chief heartbeat indicator (i.e., Python is still running)
 * `:RawCondition` = `0b0110` fanned out to:
     - `:Condition0` = `0` ; `.DESC` = `Light path to DeviceName`
-    - `:Condition1` = `1` ; `.DESC` = `Chief heartbeat check` (i.e., Python is still running)
-    - `:Condition2` = `1` ; `.DESC` = `PV >= threshold, and not in alarm state`
+    - `:Condition1` = `1` ; `.DESC` = `PV1 <= threshold, and not in alarm state`
+    - `:Condition2` = `1` ; `.DESC` = `PV2 >= threshold, and not in alarm state`
     - `:Condition3` = `0` ; `.DESC` = `PV == 'state1'`
     - `:Condition4` = `1` ; `.DESC` = `Unused`
 * `:TimedOverride` = `0`
     - Override time in seconds, cleared if chief heartbeat gone
-* `:Valid` = `0` (`(0 and 1 and 1 and 0) or :TimedOverride > 0`)
+* `:Valid` = `0` (`(0 and 1 and 1 and 0 and :Heartbeat) or :TimedOverride > 0`)
